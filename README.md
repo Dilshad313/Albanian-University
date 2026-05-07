@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Albanian University Platform 🎓
 
-## Getting Started
+A modern, full-stack academic platform designed to showcase universities and courses in Albania. This application features a premium user interface with real-time administration capabilities, persistent data storage, and a seamless theme system.
 
-First, run the development server:
+## 🚀 Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Modern UI/UX**: Built with a "Glassmorphism" design aesthetic, featuring smooth Framer Motion animations and high-quality typography.
+- **Dynamic Theme Engine**: Full support for **Dark Mode** and **Light Mode** with smooth transitions and persistent user preferences.
+- **Admin Dashboard**: A powerful administrative suite to manage the platform's content.
+  - **Live Statistics**: Real-time counters for universities, courses, and student applications.
+  - **Content Management**: Add, edit, and delete universities and academic programs.
+  - **University Linkage**: Seamlessly connect courses to specific institutions via a smart dropdown system.
+  - **Notification System**: In-app notifications for every administrative action taken.
+- **Data Persistence**: Uses `LocalStorage` to ensure all added universities and courses remain available even after page refreshes or browser restarts.
+- **Advanced Search & Filtering**: Instant search across all content and category-based filtering for academic programs.
+- **Image Fallback System**: Robust image handling that automatically displays high-quality placeholders if a provided URL is broken.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js 15+](https://nextjs.org/)
+- **Styling**: [Tailwind CSS v4.0](https://tailwindcss.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **State Management**: React Context API
+- **Fonts**: Google Poppins
+
+## 📂 Project Structure
+
+```
+src/
+├── app/              # Next.js App Router (Pages & Layouts)
+├── components/       # Reusable UI components (Navbar, Cards, etc.)
+├── context/          # Global state (AppContext) for data & themes
+├── data/             # Initial demo data and configuration
+└── lib/              # Utility functions and helpers
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Run Development Server**:
+   ```bash
+   npm run dev
+   ```
 
-## Learn More
+3. **Build for Production**:
+   ```bash
+   npm run build
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+## 📋 Usage Guide
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Managing Content
+- Navigate to the **/admin** route.
+- Use the **Universities** tab to add your first institution (provide a Name, Location, Description, and Image URL).
+- Use the **Courses** tab to add academic programs and link them to your added universities.
+- Use the **Settings** tab to configure platform preferences.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Theme Switching
+- Click the **Sun/Moon icon** in the top navigation bar to toggle between Dark and Light modes. Your preference will be saved automatically.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built for excellence in Albanian higher education. 🇦🇱
