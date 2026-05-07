@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useAppContext } from "@/context/AppContext";
 import { 
   LayoutDashboard, 
@@ -13,8 +13,8 @@ import {
   Users,
   Bell,
   Settings,
-  MoreVertical,
-  X
+  X,
+  Edit
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -23,21 +23,26 @@ export default function AdminPage() {
     universities, 
     courses, 
     notifications, 
+    clearNotifications, 
     addUniversity, 
     updateUniversity,
     deleteUniversity, 
     addCourse, 
     updateCourse,
-    deleteCourse,
-    clearNotifications
+    deleteCourse
   } = useAppContext();
 
   const [activeTab, setActiveTab] = useState("dashboard");
+  const [searchQuery, setSearchQuery] = useState("");
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showNotifDropdown, setShowNotifDropdown] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editId, setEditId] = useState(null);
-  const [showNotifDropdown, setShowNotifDropdown] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const [uniForm, setUniForm] = useState({
     name: "",
@@ -54,7 +59,7 @@ export default function AdminPage() {
     category: "Technology"
   });
 
-  const handleEditUni = (uni) => {
+  const openEditModal = (uni) => {
     setUniForm({
       name: uni.name,
       location: uni.location,
@@ -67,7 +72,7 @@ export default function AdminPage() {
     setShowAddModal(true);
   };
 
-  const handleEditCourse = (course) => {
+  const openEditCourseModal = (course) => {
     setCourseForm({
       name: course.name,
       universityId: course.universityId.toString(),
@@ -172,7 +177,7 @@ export default function AdminPage() {
                 className="bg-card border border-card-border p-2.5 rounded-xl text-secondary hover:bg-secondary/5 relative transition-colors"
               >
                 <Bell size={24} />
-                {notifications.length > 0 && (
+                {isMounted && notifications.length > 0 && (
                   <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-card"></span>
                 )}
               </button>
@@ -183,16 +188,16 @@ export default function AdminPage() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
-                    className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 z-50 overflow-hidden"
+                    className="absolute right-0 mt-2 w-80 bg-card rounded-2xl shadow-2xl border border-card-border z-50 overflow-hidden"
                   >
-                    <div className="p-4 border-b border-secondary/5 flex justify-between items-center">
+                    <div className="p-4 border-b border-card-border flex justify-between items-center">
                       <h3 className="font-bold text-secondary">Notifications</h3>
                       <button onClick={clearNotifications} className="text-xs font-bold text-primary">Clear All</button>
                     </div>
                     <div className="max-h-96 overflow-y-auto">
-                      {notifications.length > 0 ? (
+                      {isMounted && notifications.length > 0 ? (
                         notifications.map((notif) => (
-                          <div key={notif.id} className="p-4 border-b border-secondary/5 hover:bg-secondary/5 transition-colors">
+                          <div key={notif.id} className="p-4 border-b border-card-border hover:bg-secondary/5 transition-colors">
                             <p className="text-sm font-bold text-secondary">{notif.title}</p>
                             <p className="text-xs text-secondary/60 mb-1">{notif.description}</p>
                             <p className="text-[10px] text-secondary/40">{notif.time}</p>
@@ -229,7 +234,9 @@ export default function AdminPage() {
                     <stat.icon size={24} />
                   </div>
                   <p className="text-sm font-semibold text-secondary/50 mb-1">{stat.label}</p>
-                  <p className="text-3xl font-bold text-secondary">{stat.value}</p>
+                  <p className="text-3xl font-bold text-secondary">
+                    {isMounted ? stat.value : "0"}
+                  </p>
                 </motion.div>
               ))}
             </div>
@@ -243,7 +250,7 @@ export default function AdminPage() {
                 <button onClick={clearNotifications} className="text-xs font-bold text-primary hover:underline">Clear History</button>
               </div>
               <div className="space-y-4">
-                {notifications.slice(0, 5).map((notif, i) => (
+                {isMounted && notifications.slice(0, 5).map((notif, i) => (
                   <motion.div 
                     key={notif.id} 
                     initial={{ opacity: 0, x: -20 }}
@@ -261,7 +268,7 @@ export default function AdminPage() {
                     <p className="text-[10px] font-bold text-secondary/30 uppercase tracking-tighter">{notif.time}</p>
                   </motion.div>
                 ))}
-                {notifications.length === 0 && (
+                {(!isMounted || notifications.length === 0) && (
                   <div className="py-12 text-center text-secondary/30">
                     <p className="font-bold uppercase tracking-widest text-xs">No recent activity</p>
                   </div>
@@ -346,11 +353,11 @@ export default function AdminPage() {
         )}
 
         {(activeTab === "universities" || activeTab === "courses") && (
-          <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+          <div className="bg-card rounded-3xl border border-card-border shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-100">
+                  <tr className="bg-secondary/5 border-b border-card-border">
                     <th className="px-8 py-5 text-sm font-bold text-secondary/60 uppercase tracking-wider">Name</th>
                     {activeTab === "universities" ? (
                       <th className="px-8 py-5 text-sm font-bold text-secondary/60 uppercase tracking-wider">Location</th>
@@ -360,54 +367,46 @@ export default function AdminPage() {
                     <th className="px-8 py-5 text-sm font-bold text-secondary/60 uppercase tracking-wider text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50">
-                  <AnimatePresence>
-                    {(activeTab === "universities" ? universities : courses)
-                      .filter(item => item.name.toLowerCase().includes(searchQuery.toLowerCase()))
-                      .map((item) => (
-                      <motion.tr
-                        key={item.id}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0, x: -20 }}
-                        className="hover:bg-slate-50/50 transition-colors"
-                      >
+                <tbody className="divide-y divide-card-border">
+                  {isMounted && (activeTab === "universities" ? universities : courses)
+                    .filter((item) =>
+                      (item.name || "").toLowerCase().includes(searchQuery.toLowerCase())
+                    )
+                    .map((item) => (
+                      <tr key={item.id} className="hover:bg-secondary/5 transition-colors group">
                         <td className="px-8 py-5">
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center overflow-hidden">
-                              {activeTab === "universities" && item.image ? (
-                                <img src={item.image} alt="" className="w-full h-full object-cover" />
-                              ) : (
-                                activeTab === "universities" ? <Building2 size={16} /> : <BookOpen size={16} />
-                              )}
-                            </div>
-                            <span className="font-bold text-secondary">{item.name}</span>
-                          </div>
+                          <p className="font-bold text-secondary group-hover:text-primary transition-colors">{item.name}</p>
                         </td>
-                        <td className="px-8 py-5 text-secondary/60 font-medium">
-                          {activeTab === "universities" ? item.location : item.universityName}
+                        <td className="px-8 py-5">
+                          <p className="text-secondary/60 font-medium">
+                            {activeTab === "universities" ? item.location : item.universityName}
+                          </p>
                         </td>
                         <td className="px-8 py-5 text-right">
-                          <div className="flex items-center justify-end gap-2">
+                          <div className="flex justify-end gap-2">
                             <button 
-                              onClick={() => activeTab === "universities" ? handleEditUni(item) : handleEditCourse(item)}
-                              className="p-2 text-secondary/40 hover:text-primary transition-colors bg-secondary/5 rounded-lg"
+                              onClick={() => activeTab === "universities" ? openEditModal(item) : openEditCourseModal(item)}
+                              className="p-2 text-secondary/40 hover:text-primary hover:bg-primary/10 rounded-lg transition-all"
                             >
-                              <MoreVertical size={20} />
+                              <Edit size={18} />
                             </button>
-                            <button
+                            <button 
                               onClick={() => activeTab === "universities" ? deleteUniversity(item.id) : deleteCourse(item.id)}
-                              className="p-2 text-secondary/40 hover:text-red-500 transition-colors bg-secondary/5 rounded-lg"
+                              className="p-2 text-secondary/40 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all"
                             >
-                              <Trash2 size={20} />
+                              <Trash2 size={18} />
                             </button>
                           </div>
                         </td>
-                      </motion.tr>
+                      </tr>
                     ))}
-                  </AnimatePresence>
                 </tbody>
               </table>
+              {isMounted && (activeTab === "universities" ? universities : courses).length === 0 && (
+                <div className="py-20 text-center text-secondary/30">
+                  <p className="font-bold uppercase tracking-widest text-sm">No items found</p>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -421,7 +420,7 @@ export default function AdminPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-[2rem] p-8 w-full max-w-lg shadow-2xl"
+              className="bg-card rounded-[2rem] p-8 w-full max-w-lg shadow-2xl border border-card-border"
             >
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-secondary">
@@ -440,7 +439,7 @@ export default function AdminPage() {
                       <input 
                         required
                         type="text" 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary outline-none"
+                        className="w-full px-4 py-3 rounded-xl border border-card-border bg-background focus:ring-2 focus:ring-primary outline-none text-secondary"
                         value={uniForm.name}
                         onChange={(e) => setUniForm({...uniForm, name: e.target.value})}
                       />
@@ -450,7 +449,7 @@ export default function AdminPage() {
                       <input 
                         required
                         type="text" 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary outline-none"
+                        className="w-full px-4 py-3 rounded-xl border border-card-border bg-background focus:ring-2 focus:ring-primary outline-none text-secondary"
                         value={uniForm.location}
                         onChange={(e) => setUniForm({...uniForm, location: e.target.value})}
                       />
@@ -461,7 +460,7 @@ export default function AdminPage() {
                         required
                         type="url" 
                         placeholder="https://example.com/image.jpg"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary outline-none"
+                        className="w-full px-4 py-3 rounded-xl border border-card-border bg-background focus:ring-2 focus:ring-primary outline-none text-secondary"
                         value={uniForm.image}
                         onChange={(e) => setUniForm({...uniForm, image: e.target.value})}
                       />
@@ -470,7 +469,7 @@ export default function AdminPage() {
                       <label className="block text-sm font-bold text-secondary mb-1">Description</label>
                       <textarea 
                         required
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary outline-none h-24"
+                        className="w-full px-4 py-3 rounded-xl border border-card-border bg-background focus:ring-2 focus:ring-primary outline-none h-24 text-secondary"
                         value={uniForm.description}
                         onChange={(e) => setUniForm({...uniForm, description: e.target.value})}
                       />
@@ -483,7 +482,7 @@ export default function AdminPage() {
                       <input 
                         required
                         type="text" 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary outline-none"
+                        className="w-full px-4 py-3 rounded-xl border border-card-border bg-background focus:ring-2 focus:ring-primary outline-none text-secondary"
                         value={courseForm.name}
                         onChange={(e) => setCourseForm({...courseForm, name: e.target.value})}
                       />
@@ -492,7 +491,7 @@ export default function AdminPage() {
                       <label className="block text-sm font-bold text-secondary mb-1">Select University</label>
                       <select 
                         required
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary outline-none"
+                        className="w-full px-4 py-3 rounded-xl border border-card-border bg-background focus:ring-2 focus:ring-primary outline-none text-secondary"
                         value={courseForm.universityId}
                         onChange={(e) => setCourseForm({...courseForm, universityId: e.target.value})}
                       >
@@ -508,7 +507,7 @@ export default function AdminPage() {
                         <input 
                           required
                           type="text" 
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary outline-none"
+                          className="w-full px-4 py-3 rounded-xl border border-card-border bg-background focus:ring-2 focus:ring-primary outline-none text-secondary"
                           value={courseForm.duration}
                           onChange={(e) => setCourseForm({...courseForm, duration: e.target.value})}
                         />
@@ -518,7 +517,7 @@ export default function AdminPage() {
                         <input 
                           required
                           type="text" 
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary outline-none"
+                          className="w-full px-4 py-3 rounded-xl border border-card-border bg-background focus:ring-2 focus:ring-primary outline-none text-secondary"
                           value={courseForm.category}
                           onChange={(e) => setCourseForm({...courseForm, category: e.target.value})}
                         />
@@ -531,7 +530,7 @@ export default function AdminPage() {
                   <button 
                     type="button"
                     onClick={() => setShowAddModal(false)}
-                    className="flex-1 px-6 py-3 rounded-xl font-bold text-secondary bg-slate-100 hover:bg-slate-200 transition-colors"
+                    className="flex-1 px-6 py-3 rounded-xl font-bold text-secondary bg-secondary/5 hover:bg-secondary/10 transition-colors"
                   >
                     Cancel
                   </button>

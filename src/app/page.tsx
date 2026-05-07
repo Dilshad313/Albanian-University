@@ -29,8 +29,8 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, i) => {
-              const Icon = LucideIcons[feature.icon] || LucideIcons.HelpCircle;
+            {features.map((feature: any, i: number) => {
+              const Icon = (LucideIcons as any)[feature.icon] || LucideIcons.HelpCircle;
               return (
                 <motion.div
                   key={i}
@@ -38,7 +38,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-background p-10 rounded-[2.5rem] border border-card-border hover:border-primary/30 transition-all duration-300 group shadow-sm hover:shadow-xl"
+                  className="bg-card p-10 rounded-[2.5rem] border border-card-border hover:border-primary/30 transition-all duration-300 group shadow-sm hover:shadow-xl"
                 >
                   <div className="bg-primary/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-8 text-primary group-hover:scale-110 transition-transform shadow-lg shadow-primary/5">
                     <Icon size={28} />
@@ -74,7 +74,7 @@ export default function Home() {
 
           {universities.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {universities.slice(0, 3).map((uni, index) => (
+              {universities.slice(0, 3).map((uni: any, index: number) => (
                 <UniversityCard key={uni.id} university={uni} index={index} />
               ))}
             </div>
@@ -96,7 +96,7 @@ export default function Home() {
               { label: "Courses", count: courses.length, icon: LucideIcons.BookOpen },
               { label: "Students", count: "15k+", icon: LucideIcons.Users },
               { label: "Countries", count: "40+", icon: LucideIcons.Globe },
-            ].map((stat, i) => (
+            ].map((stat: any, i: number) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
@@ -140,7 +140,7 @@ export default function Home() {
 
           {courses.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {courses.slice(0, 6).map((course, index) => (
+              {courses.slice(0, 6).map((course: any, index: number) => (
                 <CourseCard key={course.id} course={course} index={index} />
               ))}
             </div>

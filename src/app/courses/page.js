@@ -22,7 +22,7 @@ export default function CoursesPage() {
   });
 
   return (
-    <div className="pt-32 pb-24 bg-background min-h-screen">
+    <div className="pt-32 pb-24 bg-background text-foreground min-h-screen transition-colors duration-300">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center mb-20">
           <motion.div
@@ -68,15 +68,15 @@ export default function CoursesPage() {
             />
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap justify-center gap-3">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${
+                className={`px-6 py-3 rounded-2xl font-bold transition-all ${
                   selectedCategory === cat
-                    ? "bg-primary text-white shadow-lg shadow-primary/20"
-                    : "bg-white text-secondary/60 border border-slate-100 hover:border-primary hover:text-primary"
+                    ? "bg-primary text-white shadow-lg shadow-primary/20 scale-105"
+                    : "bg-card border border-card-border text-secondary hover:bg-secondary/5"
                 }`}
               >
                 {cat}
