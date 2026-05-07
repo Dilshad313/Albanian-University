@@ -14,6 +14,10 @@ import { ArrowRight } from "lucide-react";
 export default function Home() {
   const { universities, courses } = useAppContext();
 
+  const getIcon = (name: string) => {
+    return (LucideIcons as any)[name] || LucideIcons.HelpCircle;
+  };
+
   return (
     <div className="bg-background text-foreground transition-colors duration-300">
       <Hero />
@@ -30,7 +34,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature: any, i: number) => {
-              const Icon = (LucideIcons as any)[feature.icon] || LucideIcons.HelpCircle;
+              const Icon = getIcon(feature.icon);
               return (
                 <motion.div
                   key={i}
@@ -92,30 +96,33 @@ export default function Home() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
             {[
-              { label: "Universities", count: universities.length, icon: LucideIcons.Building2 },
-              { label: "Courses", count: courses.length, icon: LucideIcons.BookOpen },
-              { label: "Students", count: "15k+", icon: LucideIcons.Users },
-              { label: "Countries", count: "40+", icon: LucideIcons.Globe },
-            ].map((stat: any, i: number) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="text-center group"
-              >
-                <div className="bg-primary/10 w-16 h-16 rounded-[1.5rem] flex items-center justify-center mx-auto mb-6 text-primary group-hover:scale-110 transition-transform shadow-lg shadow-primary/5">
-                  <stat.icon size={32} />
-                </div>
-                <div className="text-4xl md:text-5xl font-black text-secondary mb-2 tracking-tighter">
-                  {stat.count}
-                </div>
-                <div className="text-sm font-bold text-secondary/40 uppercase tracking-widest">
-                  {stat.label}
-                </div>
-              </motion.div>
-            ))}
+              { label: "Universities", count: universities.length, iconName: "Building2" },
+              { label: "Courses", count: courses.length, iconName: "BookOpen" },
+              { label: "Students", count: "15k+", iconName: "Users" },
+              { label: "Countries", count: "40+", iconName: "Globe" },
+            ].map((stat: any, i: number) => {
+              const Icon = getIcon(stat.iconName);
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="text-center group"
+                >
+                  <div className="bg-primary/10 w-16 h-16 rounded-[1.5rem] flex items-center justify-center mx-auto mb-6 text-primary group-hover:scale-110 transition-transform shadow-lg shadow-primary/5">
+                    <Icon size={32} />
+                  </div>
+                  <div className="text-4xl md:text-5xl font-black text-secondary mb-2 tracking-tighter">
+                    {stat.count}
+                  </div>
+                  <div className="text-sm font-bold text-secondary/40 uppercase tracking-widest">
+                    {stat.label}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
